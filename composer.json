@@ -1,0 +1,24 @@
+{
+  "name": "musaabhasan/phishing-awareness-sentinel",
+  "description": "Gamified phishing awareness framework for safe institutional simulation, reporting, telemetry, adaptive difficulty, and recovery training.",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": "^8.3",
+    "ext-json": "*",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "ext-mbstring": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Sentinel\\": "src/"
+    }
+  },
+  "scripts": {
+    "lint": "php bin/lint.php"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}

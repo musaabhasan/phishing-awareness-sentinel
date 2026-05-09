@@ -1,0 +1,34 @@
+services:
+  app:
+    image: php:8.3-apache
+    working_dir: /var/www/html
+    ports:
+      - "8099:80"
+    volumes:
+      - ./:/var/www/html
+    environment:
+      APP_ENV: local
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: phishing_awareness_sentinel
+      MYSQL_USER: sentinel
+      MYSQL_PASSWORD: sentinel_dev_password
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3310:3306"
+    environment:
+      MYSQL_DATABASE: phishing_awareness_sentinel
+      MYSQL_USER: sentinel
+      MYSQL_PASSWORD: sentinel_dev_password
+      MYSQL_ROOT_PASSWORD: root_dev_password
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+volumes:
+  mysql-data:

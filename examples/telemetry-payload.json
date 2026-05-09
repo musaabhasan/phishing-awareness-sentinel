@@ -1,0 +1,8 @@
+{
+  "simulation_token": "demo-vendor-invoice",
+  "event_type": "hover",
+  "metadata": {
+    "indicator": "lookalike-domain",
+    "client_surface": "web-preview"
+  }
+}
